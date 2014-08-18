@@ -26,7 +26,8 @@ server | Server binary.
 [includeTestResources](#includetestresources) | Files to deploy on the server for tests
 sleepAfterLocalStart | Wait delay after the server startup in ```local``` mode (0 by default)
 waitTimeBeforeCheckStatus | Wait delay before verification of the server status in ```remote``` mode (3 seconds by default)
-
+sshPort | ssh port used to connect to the server
+timeout | global release test timeout in milliseconds or in litteral formats like ```2 hours 3 minutes```, ```2h 3m``` or ```2h3m```
 
 <u>Example</u> :
 ```
@@ -50,6 +51,7 @@ waitTimeBeforeCheckStatus | Wait delay before verification of the server status 
         <file>${localKeyFilePath}</file>
       </include>
     </includeTestResources>
+    <timeout>2 hours 3 minutes</timeout>
   </configuration>
 </plugin>
 ```
