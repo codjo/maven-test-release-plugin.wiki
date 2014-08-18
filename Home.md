@@ -1,34 +1,34 @@
-Plugin permettant de lancer les test-release.
+Plugin allowing to launch release tests.
 
 ## Goals
-<u>Liste des goals</u> :
-* test-release:start-server [-Dspawn=false] : Lance le serveur dans un process separe (sauf avec l'option -Dspawn=false)
-* test-release:stop-server : Stoppe le serveur
-* test-release:run execute les tests release
-* test-release:deliver-batch : Deploiement du batch (obligatoire avant 'run')
-* test-release:deliver-server : Deploiement du server (obligatoire avant 'run')
+<u>List of goals</u> :
+* test-release:start-server [-Dspawn=false] : Launch the server in a separate process (except when the option -Dspawn=false is used)
+* test-release:stop-server : Stop the server
+* test-release:run Execute release tests
+* test-release:deliver-batch : Deploy the batch (required before 'run')
+* test-release:deliver-server : Deploy the server (required before 'run')
 
-<u>Couverture de test</u>:
-Pour activer la couverture de code par les test-release, il suffit d'ajouter à la ligne de commande la property suivante ```-Dcoverage=true```
+<u>Test coverage</u>:
+To activate code coverage for release tests, you have to add ```-Dcoverage=true``` to the command line.
 
 ```sh
 mvn clean install -Dprocess=integration -Dcoverage=true
 ```
 
 ## Configuration
-Il est nécessaire de configurer le plugin dans le pom du module release-test de l'application.
+The plugin must be configured in application release-test's pom.
 
-attribut | description
+Attribute | Description
 ---------|------------
-serverMainClass | classe contenant le ```main``` du serveur
-localServerJvmArgs | arguments pour la jvm du serveur en mode ```local```
-server | binaire contenant le serveur 
-[includeTestResources](#includetestresources) | fichiers à déployer sur le serveur pour les tests
-sleepAfterLocalStart | Temps d'attente après le démarrage du serveur en mode ```local``` (par défaut 0)
-waitTimeBeforeCheckStatus | Temps d'attente avant de verifer le statut du serveur en mode ```remote``` (par défaut 3 sec)
+serverMainClass | Main class for the server.
+localServerJvmArgs | JVM arguments for the server in ```local``` mode.
+server | Server binary.
+[includeTestResources](#includetestresources) | Files to deploy on the server for tests
+sleepAfterLocalStart | Wait delay after the server startup in ```local``` mode (0 by default)
+waitTimeBeforeCheckStatus | Wait delay before verification of the server status in ```remote``` mode (3 seconds by default)
 
 
-<u>Exemple</u> :
+<u>Example</u> :
 ```
 <plugin>
   <groupId>com.agf.maven.mojo</groupId>
@@ -55,11 +55,11 @@ waitTimeBeforeCheckStatus | Temps d'attente avant de verifer le statut du serveu
 ```
 
 ### IncludeTestResources
-attribut | description
+Attribute | Description
 ---------|------------
-include | déclare une ressource à déployer
-file | le fichier local à déployer
-output | le chemin de destination (optionnel).<br/>S'il n'est pas spécifié, il prendra pour valeur<br/>windowsApplicationDirectory ou unixApplicationDirectory
+include | Declare a resource to deploy
+file | The local file to deploy
+output | The target path (optional).<br/>When it's not specified, ```windowsApplicationDirectory``` or ```unixApplicationDirectory``` will be used as default.
 
 
 ## Changelog
