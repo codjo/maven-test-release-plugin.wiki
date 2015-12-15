@@ -4,7 +4,7 @@ Plugin allowing to launch release tests.
 <u>List of goals</u> :
 * test-release:start-server [-Dspawn=false] : Launch the server in a separate process (except when the option -Dspawn=false is used)
 * test-release:stop-server : Stop the server
-* test-release:run Execute release tests
+* test-release:run [-Dtest=_path_to_test_file_or_directory_] : Execute release tests
 * test-release:deliver-batch : Deploy the batch (required before 'run')
 * test-release:deliver-server : Deploy the server (required before 'run')
 
